@@ -43,6 +43,28 @@ The environment variables mainly affect command-line and developer tools that re
 
 ## One-Time Permanent Setup
 
+Fresh Windows systems may block direct `.ps1` execution. There are two supported ways to handle that.
+
+Recommended: use the included `.cmd` wrappers. They pass `-ExecutionPolicy Bypass` only for that command:
+
+```cmd
+scripts\enable-no-tun-proxy.cmd 10808
+```
+
+Alternative: permanently allow local scripts for the current Windows user:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+After that, `.ps1` scripts can be run directly:
+
+```powershell
+.\scripts\enable-no-tun-proxy.ps1 -Port 10808
+```
+
+The manual setup below is useful if you want to paste the full configuration yourself.
+
 Run PowerShell as your normal user, then execute:
 
 ```powershell
@@ -192,13 +214,28 @@ Then reopen terminals and Codex.
 
 From this repository:
 
+CMD wrapper, recommended on fresh Windows:
+
+```cmd
+scripts\enable-no-tun-proxy.cmd 10808
+```
+
+PowerShell script:
+
 ```powershell
 .\scripts\enable-no-tun-proxy.ps1 -Port 10808
 ```
 
 To remove:
 
+CMD wrapper:
+
+```cmd
+scripts\disable-no-tun-proxy.cmd
+```
+
+PowerShell script:
+
 ```powershell
 .\scripts\disable-no-tun-proxy.ps1
 ```
-
