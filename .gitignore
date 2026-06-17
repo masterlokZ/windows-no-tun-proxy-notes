@@ -1,0 +1,7 @@
+*.log
+*.tmp
+*.bak
+secrets/
+local/
+.env
+.env.*
