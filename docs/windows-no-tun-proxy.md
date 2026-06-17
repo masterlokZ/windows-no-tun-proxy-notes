@@ -43,24 +43,28 @@ The environment variables mainly affect command-line and developer tools that re
 
 ## One-Time Permanent Setup
 
-Fresh Windows systems may block direct `.ps1` execution. There are two supported ways to handle that.
+Fresh Windows systems may block direct `.ps1` execution. This repository keeps the script set intentionally small:
 
-Recommended: use the included `.cmd` wrappers. They pass `-ExecutionPolicy Bypass` only for that command:
+- `scripts\setup-no-tun-proxy.cmd`: one-click CMD setup, works on fresh Windows.
+- `scripts\setup-no-tun-proxy.ps1`: PowerShell setup version.
+- `scripts\allow-powershell-scripts.cmd`: permanently allows local PowerShell scripts for the current user.
+
+Recommended on a fresh system:
 
 ```cmd
-scripts\enable-no-tun-proxy.cmd 10808
+scripts\setup-no-tun-proxy.cmd 10808
 ```
 
-Alternative: permanently allow local scripts for the current Windows user:
+Optional: permanently allow local scripts for the current Windows user:
 
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```cmd
+scripts\allow-powershell-scripts.cmd
 ```
 
 After that, `.ps1` scripts can be run directly:
 
 ```powershell
-.\scripts\enable-no-tun-proxy.ps1 -Port 10808
+.\scripts\setup-no-tun-proxy.ps1 -Port 10808
 ```
 
 The manual setup below is useful if you want to paste the full configuration yourself.
@@ -214,28 +218,20 @@ Then reopen terminals and Codex.
 
 From this repository:
 
-CMD wrapper, recommended on fresh Windows:
+CMD version, recommended on fresh Windows:
 
 ```cmd
-scripts\enable-no-tun-proxy.cmd 10808
+scripts\setup-no-tun-proxy.cmd 10808
 ```
 
-PowerShell script:
+PowerShell version:
 
 ```powershell
-.\scripts\enable-no-tun-proxy.ps1 -Port 10808
+.\scripts\setup-no-tun-proxy.ps1 -Port 10808
 ```
 
-To remove:
-
-CMD wrapper:
+To allow direct `.ps1` execution permanently for the current user:
 
 ```cmd
-scripts\disable-no-tun-proxy.cmd
-```
-
-PowerShell script:
-
-```powershell
-.\scripts\disable-no-tun-proxy.ps1
+scripts\allow-powershell-scripts.cmd
 ```

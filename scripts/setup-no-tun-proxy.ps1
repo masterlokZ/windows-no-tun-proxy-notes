@@ -31,4 +31,5 @@ if (Get-Command npm -ErrorAction SilentlyContinue) {
   npm config set https-proxy $proxy | Out-Null
 }
 
-Write-Host "No-TUN proxy enabled for user environment: $proxy"
+Write-Host "No-TUN proxy configured permanently for current user: $proxy"
+Write-Host "Reopen CMD, PowerShell, Codex, and other apps to inherit the new environment."

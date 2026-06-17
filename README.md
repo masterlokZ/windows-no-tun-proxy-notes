@@ -9,8 +9,11 @@ Start here:
 Quick commands:
 
 ```cmd
-scripts\enable-no-tun-proxy.cmd 10808
-scripts\disable-no-tun-proxy.cmd
+scripts\setup-no-tun-proxy.cmd 10808
 ```
 
-The `.cmd` wrappers use PowerShell with `-ExecutionPolicy Bypass`, so they work even on a fresh Windows install where `.ps1` files are blocked by default.
+Script options:
+
+- `scripts\setup-no-tun-proxy.cmd`: one-click CMD setup, works on fresh Windows.
+- `scripts\setup-no-tun-proxy.ps1`: PowerShell setup version.
+- `scripts\allow-powershell-scripts.cmd`: permanently allows local PowerShell scripts for the current user.
