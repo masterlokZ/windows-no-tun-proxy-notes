@@ -45,8 +45,8 @@ The environment variables mainly affect command-line and developer tools that re
 
 Fresh Windows systems may block direct `.ps1` execution. This repository keeps the script set intentionally small:
 
-- `scripts\setup-no-tun-proxy.cmd`: one-click CMD setup, works on fresh Windows.
-- `scripts\setup-no-tun-proxy.ps1`: PowerShell setup version.
+- `scripts\setup-no-tun-proxy.cmd`: one-click CMD toggle, works on fresh Windows.
+- `scripts\setup-no-tun-proxy.ps1`: PowerShell toggle version.
 - `scripts\allow-powershell-scripts.cmd`: permanently allows local PowerShell scripts for the current user.
 
 Recommended on a fresh system:
@@ -54,6 +54,8 @@ Recommended on a fresh system:
 ```cmd
 scripts\setup-no-tun-proxy.cmd 10808
 ```
+
+Run it once to configure the proxy. Run it again with the same port to reset/remove the matching proxy config.
 
 Optional: permanently allow local scripts for the current Windows user:
 
@@ -214,7 +216,7 @@ if (Get-Command npm -ErrorAction SilentlyContinue) {
 
 Then reopen terminals and Codex.
 
-## Reapply With Included Script
+## Toggle With Included Script
 
 From this repository:
 
@@ -229,6 +231,12 @@ PowerShell version:
 ```powershell
 .\scripts\setup-no-tun-proxy.ps1 -Port 10808
 ```
+
+Behavior:
+
+- If the target proxy config is not present, the script writes user-level environment variables and configures Git/npm.
+- If the target proxy config is already present, the script removes those matching environment variables and resets matching Git/npm proxy values.
+- It only treats the exact target proxy, such as `http://127.0.0.1:10808`, as managed by this script.
 
 To allow direct `.ps1` execution permanently for the current user:
 
